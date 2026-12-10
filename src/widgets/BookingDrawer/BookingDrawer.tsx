@@ -11,7 +11,8 @@ interface BookingDrawerProps {
 }
 
 export const BookingDrawer = ({ open, onClose }: BookingDrawerProps) => {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
+  const showPlusBooking = (i18n.resolvedLanguage ?? i18n.language).split('-')[0] === 'ro';
   const navigate = useNavigate();
   const defaultStudio = useDefaultStudio();
   const locationParam = useRouterState({
@@ -74,6 +75,14 @@ export const BookingDrawer = ({ open, onClose }: BookingDrawerProps) => {
             >
               {t('salon.center')}
             </button>
+            {showPlusBooking && (
+              <a
+                href="https://evpodolux-third.poleakova80.chatgpt.site"
+                className="relative z-20 inline-flex items-center rounded-full bg-secondary px-[clamp(0.875rem,3vw,1rem)] py-2 font-body text-sm-fluid font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                EV PODO PLUS · Avram Iancu 32
+              </a>
+            )}
           </div>
           <button
             onClick={onClose}
